@@ -8,6 +8,10 @@ Implemented so far: title/story/hub navigation, shop purchases, settings control
 
 The Expert gate on Race Central now routes the four source choices to event frames 41/43/45/47 and their matching result frames 42/44/46/48. The native 50 Hz simulations use the exported racer/background/terrain assets, source countdown/camera/sensor/finish rules, 200-coin first-place settlement, and the source unlock keys (colour8, colour9, colour10, or hat4); unlock flags flush immediately and wallet money is written by the existing periodic autosave. All four Expert model/flow paths pass tests. Isolated high-skill Xvfb runs reached first-place results for all four Expert events: Up the Volcano (Snow White; `colour8=1`), Over the Volcano (Lime Green; `colour9=1`), Across the River (Sky Blue; `colour10=1`), and Volcano Challenge (Liberty Spikes; `hat4=1`). The cumulative disposable save ended at `money=800`. Result rendering still uses the shared cleaned results backdrop, so visual parity is partial.
 
+## Desktop builds
+
+[GitHub Actions](../../actions/workflows/build.yml) builds Windows x86_64, macOS ARM64 and x86_64, and Linux x86_64 on pushes, pull requests, and manual runs. Download the artifact for your platform and extract it (including the tar.gz on macOS and Linux). These are executable-only builds. Place the executable next to the `assets/` directory so it can find `assets/native/`.
+
 ## Run
 
 From the project directory on Linux: `cargo run --release` (native game). Build with `cargo build --release`.
