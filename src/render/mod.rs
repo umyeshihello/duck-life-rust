@@ -138,7 +138,7 @@ impl NativeArt {
         let mut timeline = HashMap::new();
         for frame in 1..=57 {
             let path = asset_path(&format!("timeline/{frame}.png"));
-            if path.is_file() {
+            if crate::platform::paths::asset_exists(&path) {
                 timeline.insert(frame, load_png(&path));
             }
         }
@@ -149,8 +149,8 @@ impl NativeArt {
             timeline.insert(frame, load_png(&path));
         }
         let font_bytes =
-            fs::read(asset_path("fonts/14_Verdana.ttf")).expect("missing exported Verdana font");
-        let ui_font = load_ttf_font_from_bytes(&font_bytes).expect("invalid exported Verdana font");
+            crate::platform::paths::read_asset(&asset_path("fonts/14_Verdana.ttf")).expect("missing exported Verdana font");
+        let ui_font = load_ttf_font_from_bytes(font_bytes).expect("invalid exported Verdana font");
         let race_results_background = load_png(&asset_path("timeline/race-results-background.png"));
         let (race_terrain_texture, race_terrain_mask) = load_race_terrain();
         let (race_water_texture, race_water_mask) = load_race_water();

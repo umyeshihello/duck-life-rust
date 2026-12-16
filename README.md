@@ -10,7 +10,7 @@ The Expert gate on Race Central now routes the four source choices to event fram
 
 ## Desktop builds
 
-[GitHub Actions](../../actions/workflows/build.yml) builds Windows x86_64, macOS ARM64 and x86_64, and Linux x86_64 on pushes, pull requests, and manual runs. Download the artifact for your platform and extract it (including the tar.gz on macOS and Linux). These are executable-only builds. Place the executable next to the `assets/` directory so it can find `assets/native/`.
+[GitHub Actions](../../actions/workflows/build.yml) builds Windows x86_64, macOS ARM64 and x86_64, and Linux x86_64 on pushes, pull requests, and manual runs. Download the artifact for your platform and extract it (including the tar.gz on macOS and Linux). Each build is a single standalone executable with every file in `assets/native/` embedded at compile time, so it needs no separate assets folder.
 
 ## Run
 
@@ -18,7 +18,7 @@ From the project directory on Linux: `cargo run --release` (native game). Build 
 
 The optional original-player reference binary is `cargo run --release --bin ruffle_reference`; it requires the locally bundled architecture-specific Ruffle executable and the SWF under `assets/`. It is not part of the native game runtime.
 
-Native assets are loaded from `assets/native/` in the source tree. Saves are written to `$XDG_DATA_HOME/duck-life-1-native/mydata.sav`, or `$HOME/.local/share/duck-life-1-native/mydata.sav` when `XDG_DATA_HOME` is unset.
+Everything under `assets/native/` is compiled into the executable by `build.rs` (`include_bytes!`), so edits to those files take effect on the next build. Saves are written to `$XDG_DATA_HOME/duck-life-1-native/mydata.sav`, or `$HOME/.local/share/duck-life-1-native/mydata.sav` when `XDG_DATA_HOME` is unset.
 
 ## Sources and rights
 

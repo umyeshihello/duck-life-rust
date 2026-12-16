@@ -1,5 +1,7 @@
 //! Macroquad-backed loading of exported Duck Life assets.
-use std::{fs, path::Path};
+use std::path::Path;
+
+use super::paths::{asset_dir_pngs, read_asset};
 
 use macroquad::{
     prelude::*,
@@ -9,20 +11,18 @@ use macroquad::{
 use super::super::*;
 
 pub(crate) fn load_png(path: &Path) -> Texture2D {
-    let bytes = fs::read(path)
+    let bytes = read_asset(path)
         .unwrap_or_else(|err| panic!("could not read native asset {}: {err}", path.display()));
-    let texture = Texture2D::from_file_with_format(&bytes, None);
+    let texture = Texture2D::from_file_with_format(bytes, None);
     texture.set_filter(FilterMode::Nearest);
     texture
 }
 
 pub(crate) fn load_sprite_frames(character_id: u16) -> Vec<Texture2D> {
     let dir = asset_path(&format!("sprites/DefineSprite_{character_id}"));
-    let mut paths: Vec<_> = fs::read_dir(&dir)
+    let mut paths: Vec<_> = asset_dir_pngs(&dir)
         .unwrap_or_else(|err| panic!("could not read sprite directory {}: {err}", dir.display()))
-        .filter_map(Result::ok)
-        .map(|entry| entry.path())
-        .filter(|path| path.extension().is_some_and(|ext| ext == "png"))
+        .into_iter()
         .collect();
     paths.sort_by_key(|path| {
         path.file_stem()
@@ -35,13 +35,13 @@ pub(crate) fn load_sprite_frames(character_id: u16) -> Vec<Texture2D> {
 
 pub(crate) fn load_rooftop_hill_texture(symbol_id: u16) -> Texture2D {
     let path = asset_path(&format!("sprites/DefineSprite_{symbol_id}/1.png"));
-    let bytes = fs::read(&path).unwrap_or_else(|err| {
+    let bytes = read_asset(&path).unwrap_or_else(|err| {
         panic!(
             "could not read rooftop hill raster {}: {err}",
             path.display()
         )
     });
-    let mut image = Image::from_file_with_format(&bytes, None).unwrap_or_else(|err| {
+    let mut image = Image::from_file_with_format(bytes, None).unwrap_or_else(|err| {
         panic!(
             "could not decode rooftop hill raster {}: {err}",
             path.display()
@@ -57,16 +57,14 @@ pub(crate) fn load_rooftop_hill_texture(symbol_id: u16) -> Texture2D {
 
 pub(crate) fn load_race_racer_frames(palette: RacerPalette) -> Vec<Texture2D> {
     let dir = asset_path("sprites/DefineSprite_622");
-    let mut paths: Vec<_> = fs::read_dir(&dir)
+    let mut paths: Vec<_> = asset_dir_pngs(&dir)
         .unwrap_or_else(|err| {
             panic!(
                 "could not read race-racer directory {}: {err}",
                 dir.display()
             )
         })
-        .filter_map(Result::ok)
-        .map(|entry| entry.path())
-        .filter(|path| path.extension().is_some_and(|ext| ext == "png"))
+        .into_iter()
         .collect();
     paths.sort_by_key(|path| {
         path.file_stem()
@@ -77,10 +75,10 @@ pub(crate) fn load_race_racer_frames(palette: RacerPalette) -> Vec<Texture2D> {
     paths
         .iter()
         .map(|path| {
-            let bytes = fs::read(path).unwrap_or_else(|err| {
+            let bytes = read_asset(path).unwrap_or_else(|err| {
                 panic!("could not read race-racer frame {}: {err}", path.display())
             });
-            let mut image = Image::from_file_with_format(&bytes, None).unwrap_or_else(|err| {
+            let mut image = Image::from_file_with_format(bytes, None).unwrap_or_else(|err| {
                 panic!(
                     "could not decode race-racer frame {}: {err}",
                     path.display()
@@ -98,16 +96,14 @@ pub(crate) fn load_race_racer_frames(palette: RacerPalette) -> Vec<Texture2D> {
 
 pub(crate) fn load_world_championship_rival_frames() -> Vec<Texture2D> {
     let dir = asset_path("sprites/DefineSprite_622");
-    let mut paths: Vec<_> = fs::read_dir(&dir)
+    let mut paths: Vec<_> = asset_dir_pngs(&dir)
         .unwrap_or_else(|err| {
             panic!(
                 "could not read World Championship rival directory {}: {err}",
                 dir.display()
             )
         })
-        .filter_map(Result::ok)
-        .map(|entry| entry.path())
-        .filter(|path| path.extension().is_some_and(|ext| ext == "png"))
+        .into_iter()
         .collect();
     paths.sort_by_key(|path| {
         path.file_stem()
@@ -118,13 +114,13 @@ pub(crate) fn load_world_championship_rival_frames() -> Vec<Texture2D> {
     paths
         .iter()
         .map(|path| {
-            let bytes = fs::read(path).unwrap_or_else(|err| {
+            let bytes = read_asset(path).unwrap_or_else(|err| {
                 panic!(
                     "could not read World Championship rival frame {}: {err}",
                     path.display()
                 )
             });
-            let mut image = Image::from_file_with_format(&bytes, None).unwrap_or_else(|err| {
+            let mut image = Image::from_file_with_format(bytes, None).unwrap_or_else(|err| {
                 panic!(
                     "could not decode World Championship rival frame {}: {err}",
                     path.display()
@@ -152,9 +148,9 @@ pub(crate) fn load_race_racer_animations() -> [Vec<Texture2D>; 4] {
 
 pub(crate) fn load_race_terrain() -> (Texture2D, RaceTerrainMask) {
     let path = asset_path("sprites/DefineSprite_624/1.png");
-    let bytes = fs::read(&path)
+    let bytes = read_asset(&path)
         .unwrap_or_else(|err| panic!("could not read race terrain {}: {err}", path.display()));
-    let image = Image::from_file_with_format(&bytes, None)
+    let image = Image::from_file_with_format(bytes, None)
         .unwrap_or_else(|err| panic!("could not decode race terrain {}: {err}", path.display()));
     let alpha = image
         .get_image_data()
@@ -175,9 +171,9 @@ pub(crate) fn load_race_terrain() -> (Texture2D, RaceTerrainMask) {
 
 pub(crate) fn load_race_water() -> (Texture2D, RaceTerrainMask) {
     let path = asset_path("sprites/DefineSprite_626/1.png");
-    let bytes = fs::read(&path)
+    let bytes = read_asset(&path)
         .unwrap_or_else(|err| panic!("could not read Rocky Cliff water {}: {err}", path.display()));
-    let image = Image::from_file_with_format(&bytes, None).unwrap_or_else(|err| {
+    let image = Image::from_file_with_format(bytes, None).unwrap_or_else(|err| {
         panic!(
             "could not decode Rocky Cliff water {}: {err}",
             path.display()
@@ -205,9 +201,9 @@ pub(crate) fn load_world_championship_mask(
     world_origin: (f64, f64),
 ) -> RaceTerrainMask {
     let path = asset_path(relative);
-    let bytes = fs::read(&path)
+    let bytes = read_asset(&path)
         .unwrap_or_else(|err| panic!("could not read championship mask {}: {err}", path.display()));
-    let image = Image::from_file_with_format(&bytes, None).unwrap_or_else(|err| {
+    let image = Image::from_file_with_format(bytes, None).unwrap_or_else(|err| {
         panic!(
             "could not decode championship mask {}: {err}",
             path.display()
@@ -236,10 +232,10 @@ pub(crate) fn load_expert_terrain_assets() -> (Vec<Texture2D>, Vec<ExpertAlphaMa
             "sprites/DefineSprite_{}/1.png",
             placement.symbol_id
         ));
-        let bytes = fs::read(&path).unwrap_or_else(|err| {
+        let bytes = read_asset(&path).unwrap_or_else(|err| {
             panic!("could not read Expert terrain {}: {err}", path.display())
         });
-        let image = Image::from_file_with_format(&bytes, None).unwrap_or_else(|err| {
+        let image = Image::from_file_with_format(bytes, None).unwrap_or_else(|err| {
             panic!("could not decode Expert terrain {}: {err}", path.display())
         });
         assert_eq!(

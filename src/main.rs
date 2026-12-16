@@ -11,7 +11,7 @@ use platform::{
 };
 use render::NativeArt;
 use std::{
-    env, fs,
+    env,
     time::{SystemTime, UNIX_EPOCH},
 };
 

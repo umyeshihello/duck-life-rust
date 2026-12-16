@@ -1,5 +1,3 @@
-use std::fs;
-
 use duck_life_desktop::{
     game_flow::GameScreen,
     music::{MusicTrack, music_track_for_screen},
@@ -18,13 +16,13 @@ pub(crate) struct NativeAudio {
 
 impl NativeAudio {
     pub(crate) async fn load() -> Self {
-        let hub_bytes = fs::read(crate::platform::paths::asset_path("sounds/79.ogg"))
+        let hub_bytes = crate::platform::paths::read_asset(&crate::platform::paths::asset_path("sounds/79.ogg"))
             .expect("missing converted hub music sound 79");
-        let menu_bytes = fs::read(crate::platform::paths::asset_path("sounds/76.ogg"))
+        let menu_bytes = crate::platform::paths::read_asset(&crate::platform::paths::asset_path("sounds/76.ogg"))
             .expect("missing converted training setup sound 76");
-        let training_bytes = fs::read(crate::platform::paths::asset_path("sounds/77.ogg"))
+        let training_bytes = crate::platform::paths::read_asset(&crate::platform::paths::asset_path("sounds/77.ogg"))
             .expect("missing converted training music sound 77");
-        let coin_bytes = fs::read(crate::platform::paths::asset_path("sounds/473.ogg"))
+        let coin_bytes = crate::platform::paths::read_asset(&crate::platform::paths::asset_path("sounds/473.ogg"))
             .expect("missing converted coin sound 473");
         let hub = audio::load_sound_from_bytes(&hub_bytes)
             .await
