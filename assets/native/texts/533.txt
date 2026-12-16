@@ -1,0 +1,11 @@
+Use the up arrow key to jump
+--- RECORDSEPARATOR ---
+and the down arrow to dive
+--- RECORDSEPARATOR ---
+Use the left and right arrows to move left and right
+--- RECORDSEPARATOR ---
+Avoid the obstacles
+--- RECORDSEPARATOR ---
+Try to collect the coins
+--- RECORDSEPARATOR ---
+Don't go off the screen!

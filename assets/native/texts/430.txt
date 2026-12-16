@@ -1,0 +1,3 @@
+Settings 
+--- RECORDSEPARATOR ---
+Choose the game options here

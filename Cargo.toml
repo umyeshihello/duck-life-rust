@@ -1,0 +1,11 @@
+[package]
+name = "duck-life-desktop"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+macroquad = { version = "0.4.16", features = ["audio"] }
+
+[[bin]]
+name = "duck-life-desktop"
+path = "src/main.rs"
